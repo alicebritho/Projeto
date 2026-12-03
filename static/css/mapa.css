@@ -7,6 +7,7 @@
     display: flex;
     flex-wrap: wrap;
     width: 100%;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 1rem;
@@ -41,7 +42,7 @@
     justify-content: center;
     align-items: center;
     gap: 1rem;
-    width: 300px;
+    width: 290px;
     border-radius: 30px;
 }
 
@@ -49,15 +50,18 @@
     font-size: 1rem;
     }
 
-#opcao{
-    font-size: .8rem;
-    }
+.selecao{
+    width: 100px;
+    border-radius: 10px;
+    padding: .15rem;
+}
 
 .botao-cadastrar-ponto{
     background-color: #3D994E;
     color: #fff;
-    padding: .5rem 1rem;
-    border-radius: 8px;
+    width: 220px;
+    padding: .7rem 1rem;
+    border-radius: 18px;
     text-decoration: none;
     font-size: .85rem;
     text-align: center;
@@ -70,14 +74,24 @@
 
 @media (min-width: 700px){
 
+    .main-mapa{
+        gap: 1rem;
+    }
+
+    .selecao{
+        width: 110px;
+        border-radius: 15px;
+        padding: .3rem;
+    }
+
     .listagem-ponto{
-        width: 50%;
-        gap: .5rem;
-        padding: .8rem;
+        width: 48%;
+        gap: 2rem;
+        padding: .5rem;
     }
 
     .container-mapa{
-        gap: 1.4rem;
+        gap: 1.1rem;
     }
 
     .mapa{
@@ -85,42 +99,46 @@
     }
 
     .campo-ponto{
-        font-size: 1.2rem;
+        font-size: 1.15rem;
     }
     
     .botao-cadastrar-ponto{
         font-size: 1rem;
+        width: 40%;
+        padding: .6rem;
+        border-radius: 20px;
     }
-    
-    #opcao{
-        font-size: .8rem;
+
+    h1{
+        font-size: 2.1rem;
     }
-    
+
 }
 @media (min-width: 1024px){
     .listagem-ponto{
         width: 40%;
-        gap: .5rem;
+        gap: 1rem;
         padding: .7rem;
     }
 
     h1{
-        font-size: 2.2rem;
+        font-size: 2.3rem;
     }
     .campo-ponto{
-        font-size: 1.4rem;
+        font-size: 1.35rem;
+    }
+    
+    .selecao{
+        width: 140px;
+        border-radius: 15px;
+        padding: .3rem;
+        font-size: 1rem;
     }
 
     .botao-cadastrar-ponto{
         font-size: 1.1rem;
-    }
-
-    #opcao{
-        font-size: 1.1rem;
-    }
-
-    #opcao option{
-        font-size:.85rem;
+        width: 32%;
+        padding: .7rem;
     }
 
     .mapa{
