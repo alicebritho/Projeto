@@ -14,17 +14,16 @@
 <div class="container-mapa">
 
 <div class="listagem-ponto">
-    <label class="campo-ponto" for="">Escolha um ponto</label><br>
-    <select name="" id="">
+    <label for="selecao" class="campo-ponto">Escolha um ponto</label>
+    <select class="selecao" name="selecao" id="selecao">
         <option value="">Selecione...</option>
         <option value="">Ponto 1</option>
         <option value="">Ponto 2</option>
         <option value="">Ponto 3</option>
     </select>
-
-    <a href="{{ url_for('cadastro_ponto') }}" class="botao-cadastrar-ponto">Cadastrar ponto de coleta</a>
-
 </div>
+
+<a href="{{ url_for('cadastro_ponto') }}" class="botao-cadastrar-ponto">Cadastrar ponto de coleta</a>
 
 <div class="mapa">
 
