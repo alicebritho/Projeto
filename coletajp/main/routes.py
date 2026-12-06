@@ -41,6 +41,11 @@ def cadastro_usuario():
             "perfil": request.form["perfil"],
             }
 
+        #task de validação aqui (#30)
+
+        models.salvar_usuario(dados["nome"], dados["email"], dados["senha"], dados["perfil"])
+        return redirect(url_for("homepage"))
+    
     return render_template("cadastro-usuario.html")
 
 #login
