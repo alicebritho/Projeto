@@ -34,11 +34,11 @@ def configuracoes():
 def cadastro_usuario():
     if request.method == "POST":
         dados = {
-            "nome": request.form["nome"],
-            "email": request.form["email"],
-            "senha": request.form["senha"],
-            "confirmar_senha": request.form["confirmar_senha"],
-            "perfil": request.form["perfil"],
+            "nome": request.form.get["nome"],
+            "email": request.form.get["email"],
+            "senha": request.form.get["senha"],
+            "confirmar_senha": request.form.get["confirmar_senha"],
+            "perfil": request.form.get["perfil"],
             }
 
         #task de validação aqui (#30)
