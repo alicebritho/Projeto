@@ -34,14 +34,15 @@ def configuracoes():
 def cadastro_usuario():
     if request.method == "POST":
         dados = {
-            "nome": request.form.get["nome"],
-            "email": request.form.get["email"],
-            "senha": request.form.get["senha"],
-            "confirmar_senha": request.form.get["confirmar_senha"],
-            "perfil": request.form.get["perfil"],
+            "nome": request.form.get("nome"),
+            "email": request.form.get("email"),
+            "senha": request.form.get("senha"),
+            "confirmar_senha": request.form.get("confirmar_senha"),
+            "perfil": request.form.get("perfil"),
             }
 
         #task de validação aqui (#30)
+
 
         models.salvar_usuario(dados["nome"], dados["email"], dados["senha"], dados["perfil"])
         return redirect(url_for("homepage"))
