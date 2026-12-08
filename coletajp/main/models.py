@@ -101,6 +101,23 @@ def salvar_usuario(nome, email, senha, perfil):
             'perfil': perfil,
         })
 
-
-
-
+def carregar_usuarios()->list:
+    PASTA_DADOS.mkdir(exist_ok=True)
+    caminho = PASTA_DADOS / 'usuarios.csv'
+    novo = not caminho.exists()
+    usuarios = []
+    if novo:
+        return usuarios
+    else:
+        with open(caminho, 'r', newline='', encoding='utf-8') as arquivo_users:
+            linhas_usuarios = arquivo_users.readlines()
+            for usuario in linhas_usuarios[1:]:
+                id, nome, email, senha_hash, perfil = usuario.strip().split(',')
+                usuarios.append({
+                    'id': int(id),
+                    'nome': nome,
+                    'email': email,
+                    'senha_hash': senha_hash,
+                    'perfil': perfil
+                })
+        return usuarios  
