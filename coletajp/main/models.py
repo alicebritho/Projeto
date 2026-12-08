@@ -101,6 +101,15 @@ def salvar_usuario(nome, email, senha, perfil):
             'perfil': perfil,
         })
 
-
-
+def carregar_usuarios()->list:
+    PASTA_DADOS.mkdir(exist_ok=True)
+    caminho = PASTA_DADOS / 'usuarios.csv'
+    novo = not caminho.exists()
+    usuarios_existentes = []
+    if novo:
+        return usuarios_existentes
+    else:
+        with open(caminho, 'r', newline='', encoding='utf-8') as arquivo_users:
+            usuarios_existentes = list(csv.DictReader(arquivo_users))
+        return usuarios_existentes  
 
