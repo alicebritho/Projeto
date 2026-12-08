@@ -75,11 +75,11 @@ def atualizar_ponto(ativo, id, nome, endereco, residuo, detalhe, cep, contato):
 
 #cria o usuário
 
-def salvar_usuario(nome, email, senha, perfil, endereco='', cep='', contato=''):
+def salvar_usuario(nome, email, senha, perfil):
     PASTA_DADOS.mkdir(exist_ok=True)
     caminho = PASTA_DADOS / 'usuarios.csv'
     novo = not caminho.exists()
-    campos = ['id', 'nome', 'email', 'senha', 'perfil', 'endereco', 'cep', 'contato']
+    campos = ['id', 'nome', 'email', 'senha', 'perfil']
 
     if novo:
         novo_id = 1
@@ -99,8 +99,8 @@ def salvar_usuario(nome, email, senha, perfil, endereco='', cep='', contato=''):
             'email': email,
             'senha': generate_password_hash(senha),
             'perfil': perfil,
-            'endereco': endereco,
-            'cep': cep,
-            'contato': contato,
         })
-    
+
+
+
+
