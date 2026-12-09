@@ -157,3 +157,12 @@ def editar(id):
 
     return render_template('editar-ponto.html', ponto=ponto_encontrado)
 
+@app.route('/logout')
+def logout():
+    if models.desconectar_usuario():
+        flash("Conta desconectada com sucesso!", "sucesso")
+    else: 
+        flash("Nenhuma conta conectada", "erro")
+
+    return redirect(url_for("homepage"))
+
