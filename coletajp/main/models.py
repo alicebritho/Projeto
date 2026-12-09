@@ -75,19 +75,11 @@ def atualizar_ponto(ativo, id, nome, endereco, residuo, detalhe, cep, contato):
 
 #cria o usuário
 
-<<<<<<< HEAD
-def salvar_usuario(nome, email, senha, perfil, endereco='', cep='', contato=''):
-    PASTA_DADOS.mkdir(exist_ok=True)
-    caminho = PASTA_DADOS / 'usuarios.csv'
-    novo = not caminho.exists()
-    campos = ['id', 'nome', 'email', 'senha', 'perfil', 'endereco', 'cep', 'contato']
-=======
 def salvar_usuario(nome, email, senha, perfil):
     PASTA_DADOS.mkdir(exist_ok=True)
     caminho = PASTA_DADOS / 'usuarios.csv'
     novo = not caminho.exists()
     campos = ['id', 'nome', 'email', 'senha', 'perfil']
->>>>>>> 5f77516061cd5d5619482f8d4068a90841f62962
 
     if novo:
         novo_id = 1
@@ -107,16 +99,16 @@ def salvar_usuario(nome, email, senha, perfil):
             'email': email,
             'senha': generate_password_hash(senha),
             'perfil': perfil,
-<<<<<<< HEAD
-            'endereco': endereco,
-            'cep': cep,
-            'contato': contato,
-        })
-    
-=======
         })
 
-
-
-
->>>>>>> 5f77516061cd5d5619482f8d4068a90841f62962
+def carregar_usuarios()->list:
+    PASTA_DADOS.mkdir(exist_ok=True)
+    caminho = PASTA_DADOS / 'usuarios.csv'
+    novo = not caminho.exists()
+    usuarios_existentes = []
+    if novo:
+        return usuarios_existentes
+    else:
+        with open(caminho, 'r', newline='', encoding='utf-8') as arquivo_users:
+            usuarios_existentes = list(csv.DictReader(arquivo_users))
+        return usuarios_existentes  
