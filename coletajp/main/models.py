@@ -1,7 +1,9 @@
 #estrutura de banco de dados
 
+from flask import session
 import csv
 from pathlib import Path
+from werkzeug.security import generate_password_hash
 
 PASTA_DADOS = Path('dados')
 
@@ -71,4 +73,48 @@ def atualizar_ponto(ativo, id, nome, endereco, residuo, detalhe, cep, contato):
         escritor.writeheader()
         escritor.writerows(pontos)
 
-    
+
+#cria o usuário
+
+def salvar_usuario(nome, email, senha, perfil):
+    PASTA_DADOS.mkdir(exist_ok=True)
+    caminho = PASTA_DADOS / 'usuarios.csv'
+    novo = not caminho.exists()
+    campos = ['id', 'nome', 'email', 'senha', 'perfil']
+
+    if novo:
+        novo_id = 1
+    else:
+        with open(caminho, 'r', newline='', encoding='utf-8') as arquivo_leitura:
+            usuarios_existentes = list(csv.DictReader(arquivo_leitura))
+            novo_id = len(usuarios_existentes) + 1
+
+    with open(caminho, 'a', newline='', encoding='utf-8') as arquivo:
+        escritor = csv.DictWriter(arquivo, fieldnames=campos)
+        if novo:
+            escritor.writeheader()
+
+        escritor.writerow({
+            'id': novo_id,
+            'nome': nome,
+            'email': email,
+            'senha': generate_password_hash(senha),
+            'perfil': perfil,
+        })
+
+def carregar_usuarios()->list:
+    PASTA_DADOS.mkdir(exist_ok=True)
+    caminho = PASTA_DADOS / 'usuarios.csv'
+    novo = not caminho.exists()
+    usuarios_existentes = []
+    if novo:
+        return usuarios_existentes
+    else:
+        with open(caminho, 'r', newline='', encoding='utf-8') as arquivo_users:
+            usuarios_existentes = list(csv.DictReader(arquivo_users))
+        return usuarios_existentes  
+
+#desconecta o usuário
+
+def desconectar_usuario() -> bool:
+    return session.pop('usuario_id', None) is not None #retorna True se o usuário foi desconectado ou False se nem estava conectado antes
