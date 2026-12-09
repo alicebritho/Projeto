@@ -117,10 +117,4 @@ def carregar_usuarios()->list:
 #desconecta o usuário
 
 def desconectar_usuario() -> bool:
-    chaves_usuario= ['usuario_id', 'usuario_nome', 'usuario_email', 'usuario_perfil', 'usuario']
-    was_logado = any(chave in session for chave in chaves_usuario)
-
-    for chave in chaves_usuario:
-        session.pop(chave, None)
-
-    return was_logado #retorna True se o usuário foi desconectado ou False se nem estava conectado antes
+    return session.pop('usuario_id', None) is not None #retorna True se o usuário foi desconectado ou False se nem estava conectado antes
