@@ -41,7 +41,7 @@ def cadastro_usuario():
             "perfil": request.form.get("perfil"),
             }
         
-        #task de validação aqui (#30)
+        #VALIDAÇÃO
         
         erros_lista = []
         #validando nome
