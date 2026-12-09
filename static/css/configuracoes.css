@@ -18,14 +18,10 @@ details ul{
     padding: 0 0 0 1rem;
 }
 
-details li a, select{
+details li a{
     display: block;
     padding: .1rem 0;
-    font-size: .9rem;
-}
-
-details select{
-    margin: .4rem 0 0 1rem;
+    font-size: 1rem;
 }
 
 .container-config{
@@ -54,6 +50,18 @@ summary:hover{
     color: blue;
 }
 
+details{
+    font-size: 1rem;
+}
+
+#btn-logout{
+    background-color: #ad2020;
+    padding: .5rem;
+    color: #fff;
+    border-radius: 16px;
+    font-size: .9rem;
+}
+
 @media(min-width: 700px){
     .container-config{
         width: 40%;
@@ -63,14 +71,25 @@ summary:hover{
     .main-config{
         flex-direction: column;
     }
+
+    details{
+        font-size: 1.1rem;
+    }
+
+    #btn-logout{
+        padding: .5rem;
+        font-size: 1rem;
+    }
 }
 
 @media(min-width: 1024px){
     .container-config{
-        width: 3    0%;
+        width: 32%;
     }
-
-    summary, .links, select{
+    summary{
+        font-size: 1.2rem;
+    }
+    .links{
         font-size: 1.1rem;
     }
 }
