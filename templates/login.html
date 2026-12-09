@@ -17,9 +17,9 @@
     <main class="main-login">
       <h1>Entre na sua conta</h1>
 
-      <form class="form-login" action="{{ url_for('login')}}" method="POST">
-          <label for="usuario">nome usuario</label>
-          <input class="campo-login" type="text" id="usuario" name="usuario" required>
+      <form class="form-login" action="{{ url_for('auth_bp.login')}}" method="POST">
+          <label for="email">E-mail cadastrado</label>
+          <input class="campo-login" type="email" id="email" name="email" value="{{ email or '' }}" required>
           <label for="senha">senha</label>
           <input class="campo-login" type="password" id="senha" name="senha" required>
 

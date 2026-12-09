@@ -9,6 +9,6 @@ app = Flask(
     template_folder="../../templates",
     static_folder="../../static"
 )
-app.secret_key = os.environ.get('SECRET_KEY')
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')
 
 from . import routes
