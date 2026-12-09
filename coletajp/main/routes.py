@@ -2,6 +2,7 @@
 
 from flask import render_template, url_for, request, redirect, flash, session
 from . import app, models
+from .rotas.auth import auth_bp
 import os
 
 #homepage
@@ -89,21 +90,7 @@ def cadastro_usuario():
     return render_template("cadastro-usuario.html")
 
 #login
-
-@app.route("/login", methods=["GET", "POST"])
-def login():
-    if request.method == "POST":
-        dados = {
-
-            "usuario": request.form["usuario"],
-            "senha": request.form["senha"],
-            }
-
-        #task de validação aqui
-
-        #task de armazenamento aqui
-
-    return render_template("login.html")
+app.register_blueprint(auth_bp, url_prefix='/login')
 
 #cadastro de ponto
 
