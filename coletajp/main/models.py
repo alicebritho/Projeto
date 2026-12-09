@@ -112,4 +112,3 @@ def carregar_usuarios()->list:
         with open(caminho, 'r', newline='', encoding='utf-8') as arquivo_users:
             usuarios_existentes = list(csv.DictReader(arquivo_users))
         return usuarios_existentes  
-
