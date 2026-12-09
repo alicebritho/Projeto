@@ -25,12 +25,12 @@
 
         <div class="campo-cadastro">       
             <label for="nome" class="campo-cadastro">Seu nome</label>
-            <input class="dados-cadastro" type="text" id="nome" name="nome" placeholder="Digite seu nome..." required>        
+            <input class="dados-cadastro" type="text" id="nome" name="nome" placeholder="Digite seu nome..." value="{{ nome or '' }}" required>        
         </div>    
 
         <div class="campo-cadastro">
             <label for="email" class="campo-cadastro">E-mail</label>
-            <input class="dados-cadastro" type="email" id="email" name="email" placeholder="seuemail@gmail.com" required>
+            <input class="dados-cadastro" type="email" id="email" name="email" placeholder="seuemail@gmail.com" value="{{ email or '' }}" required>
         </div>
 
         <div class="campo-cadastro">    
@@ -46,9 +46,9 @@
         <div class="campo-cadastro"> 
             <label for="tipo_perfil" class="campo-cadastro">Tipo de conta</label>
             <select class="dados-cadastro" id="tipo_perfil" name="perfil" required>
-                <option value="">Selecione</option>
-                <option value="avaliador">Avaliador</option>
-                <option value="administrador">Administrador de ponto de coleta</option>
+                <option value="" {% if perfil == '' %}selected{% endif %}>Selecione</option>
+                <option value="avaliador" {% if perfil == 'avaliador' %}selected{% endif %}>Avaliador</option>
+                <option value="administrador" {% if perfil == 'administrador' %}selected{% endif %}>Administrador de ponto de coleta</option>
             </select>
         </div>
 
