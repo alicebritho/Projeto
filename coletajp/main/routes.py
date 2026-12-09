@@ -122,7 +122,7 @@ def cadastro_ponto():
 def editar(id):
     if 'usuario_id' not in session:
         flash('Você precisa estar logado para editar um ponto!', 'erro')
-        return redirect(url_for('index'))
+        return redirect(url_for('homepage'))
     pontos=models.ler_pontos()
 
     ponto_encontrado = None
@@ -134,9 +134,9 @@ def editar(id):
     if ponto_encontrado is None:
         return 'Esse ponto de coleta não existe.', 404
 
-    if str(ponto_encontrado.get(usuario_id)) != str(session['usuario_id']):
+    if str(ponto_encontrado.get('usuario_id')) != str(session['usuario_id']):
         flash('Você não tem permissão para editar esse ponto!', 'erro')
-        return redirect(url_for('index'))
+        return redirect(url_for('homepage'))
 
     if request.method == 'POST':
         ativo=request.form.get('ativo') == 'True'
