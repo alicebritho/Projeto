@@ -86,21 +86,22 @@ def salvar_usuario(nome, email, senha, perfil):
         novo_id = 1
     else:
         with open(caminho, 'r', newline='', encoding='utf-8') as arquivo_leitura:
-            usuarios_existentes = list(csv.DictReader(arquivo_leitura))
+            usuarios_existentes = carregar_usuarios()
             novo_id = len(usuarios_existentes) + 1
 
     with open(caminho, 'a', newline='', encoding='utf-8') as arquivo:
-        escritor = csv.DictWriter(arquivo, fieldnames=campos)
         if novo:
-            escritor.writeheader()
-
-        escritor.writerow({
+            linha = f"{campos[0]},{campos[1]},{campos[2]},{campos[3]},{campos[4]}\n"
+            arquivo.write(linha)
+        usuario={
             'id': novo_id,
             'nome': nome,
             'email': email,
             'senha': generate_password_hash(senha),
             'perfil': perfil,
-        })
+        }
+        linha = f"{usuario['id']},{usuario['nome']},{usuario['email']},{usuario['senha']},{usuario['perfil']}\n"
+        arquivo.write(linha)
 
 def carregar_usuarios()->list:
     PASTA_DADOS.mkdir(exist_ok=True)
@@ -111,7 +112,16 @@ def carregar_usuarios()->list:
         return usuarios_existentes
     else:
         with open(caminho, 'r', newline='', encoding='utf-8') as arquivo_users:
-            usuarios_existentes = list(csv.DictReader(arquivo_users))
+            linhas = arquivo_users.readlines()
+            for usuario in linhas[1:]:
+                id, nome, email, senha, perfil = usuario.strip().split(',')
+                usuarios_existentes.append({
+                    'id': int(id),
+                    'nome': nome,
+                    'email': email,
+                    'senha': senha,
+                    'perfl': perfil
+                })
         return usuarios_existentes  
 
 #desconecta o usuário
