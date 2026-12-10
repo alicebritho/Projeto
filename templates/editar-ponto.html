@@ -27,7 +27,6 @@
 
 {% endblock %}
 
-{% with mensagens = get_flashed_messages(with_categories=true) %}
   {% if mensagens %}
     {% for categoria, texto in mensagens %}
       <p class="{{ categoria }}">{{ texto }}</p>

@@ -104,7 +104,7 @@ app.register_blueprint(auth_bp, url_prefix='/login')
 def cadastro_ponto():
     if 'usuario_id' not in session:
         flash('Você precisa estar logado para cadastrar um ponto!')
-        return redirect(url_for('homepage'))
+        return redirect(url_for('autenticacao'))
     if request.method == 'POST':
         ativo = True
         nome = request.form.get('nome')
@@ -128,7 +128,7 @@ def cadastro_ponto():
 def editar(id):
     if 'usuario_id' not in session:
         flash('Você precisa estar logado para editar um ponto!', 'erro')
-        return redirect(url_for('homepage'))
+        return redirect(url_for('autenticacao'))
     pontos=models.ler_pontos()
 
     ponto_encontrado = None
