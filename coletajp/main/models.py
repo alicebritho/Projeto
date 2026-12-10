@@ -111,7 +111,16 @@ def carregar_usuarios()->list:
         return usuarios_existentes
     else:
         with open(caminho, 'r', newline='', encoding='utf-8') as arquivo_users:
-            usuarios_existentes = list(csv.DictReader(arquivo_users))
+            linhas = arquivo_users.readlines()
+            for usuario in linhas[1:]:
+                id, nome, email, senha, perfil = usuario.strip().split(',')
+                usuarios_existentes.append({
+                    'id': int(id),
+                    'nome': nome,
+                    'email': email,
+                    'senha': senha,
+                    'perfl': perfil
+                })
         return usuarios_existentes  
 
 #desconecta o usuário
