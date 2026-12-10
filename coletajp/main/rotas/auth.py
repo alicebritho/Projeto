@@ -19,12 +19,10 @@ def login():
                     session['usuario_id']= usuario['id']
                     session['usuario_nome']= usuario['nome']
                     flash('Login realizado com sucesso!', 'sucesso')
-                    
                     return redirect(url_for('homepage'))
-                else:
-                    flash('E-mail ou senha incorretos', 'erro')
-                    return render_template('login.html', email=dados['email'])
-            else:
-                flash('E-mail ou senha incorretos', 'erro')
-                return render_template('login.html', email=dados['email'])
+                break
+
+        flash('E-mail ou senha incorretos', 'erro')
+        return render_template('login.html', email=dados['email'])
+    
     return render_template('login.html')
