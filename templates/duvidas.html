@@ -4,7 +4,6 @@
 <link rel="stylesheet" href="/static/css/duvidas.css">
 {% endblock %}
 
-
 {% block main %}
 
 <main class="main-duvidas">
@@ -16,26 +15,28 @@
 <div class="container-duvidas">
 
 <section class="duvidas">
-    <h2>Dúvidas frequentes</h2>
     <table class="tabela">
         <thead>
             <tr>
-            <th scope="col">Perguntas</th>
+            <th scope="col">Perguntas frequentes</th>
             <th scope="col">Respostas</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <th scope="row">Pergunta 1</th>
-                <td>Resposta 1</td>
+                <th scope="row">Como funciona a entrega nos pontos de coleta?</th>
+                <td>Você pode consultar no mapa do site os pontos de entrega voluntária 
+                    mais próximos de você e levar até o endereço informado.</td>
             </tr>
             <tr>
-                <th scope="row">Pergunta 2</th>
-                <td>Resposta 2</td>
+                <th scope="row">Posso descartar medicamentos vencidos ou seringas nesses pontos?</th>
+                <td>Medicamentos vencidos vão para farmácias; seringas e perfurocortantes, 
+                    em recipientes rígidos, para unidades de saúde ou locais autorizados.</td>
             </tr>
             <tr>
-                <th scope="row">Pergunta 3</th>
-                <td>Resposta 3</td>
+                <th scope="row">O que acontece com os materiais depois que são coletados?</th>
+                <td>Os recicláveis voltam como matéria-prima para a indústria e os perigosos 
+                    recebem tratamento e destinação ambientalmente segura por empresas licenciadas.</td>
             </tr>
         </tbody>
     </table>
@@ -50,26 +51,26 @@
 
 <p>Sua dúvida não está nas mais frequentes? Entre em contato conosco.</p>
 
-<form class="form-duvidas" action="">
+<form class="form-duvidas" action="POST">
 
     <div class="campo-forms">
 
-    <label for="">Seu nome</label>
-    <input class="campo-duvidas" type="text" placeholder="Digite seu nome..." required>
+    <label for="nome">Seu nome</label>
+    <input class="campo-duvidas" id="nome" type="text" placeholder="Digite seu nome..." required>
 
     </div>
 
     <div class="campo-forms">
 
-    <label for="">E-mail</label>
-    <input class="campo-duvidas" type="email" placeholder="seuemail@gmail.com" required>
+    <label for="email">E-mail</label>
+    <input class="campo-duvidas" type="email" id="email" placeholder="seuemail@gmail.com" required>
 
     </div>
 
     <div class="campo-forms">
 
-    <label class="label-mapa" for="">Assunto</label>
-    <select class="campo-duvidas" name="" id="" required>
+    <label class="campo-forms" for="assunto">Assunto</label>
+    <select class="campo-duvidas" name="assunto" id="assunto" required>
         <option value="">Selecione...</option>
         <option value="">Opção 1</option>
         <option value="">Opção 2</option>
@@ -80,8 +81,8 @@
     
     <div class="campo-forms">
 
-    <label for="">Mensagem</label>
-    <textarea class="campo-duvidas" name="" id="" rows="5" placeholder="Digite sua mensagem..." required></textarea>
+    <label for="mensagens">Mensagem</label>
+    <textarea class="campo-duvidas" name="mensagem" id="mensagem" rows="5" placeholder="Digite sua mensagem..." required></textarea>
 
     </div>
 

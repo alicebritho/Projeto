@@ -17,12 +17,11 @@
         <a>Logo</a>
         </div>   
         -->
-
         
         <div class="usuario">
 
         <div class="secoes">
-        <a href=""><i id="perfil" class="fa-solid fa-circle-user icone"></i></a>
+        <a href="" aria-label="Meu perfil"><i id="perfil" class="fa-solid fa-circle-user icone"></i></a>
         <a href=""><p class="descricao">Meu perfil</p></a>
         </div>
 
@@ -31,22 +30,22 @@
         <div class="icons">
         
         <div class="secoes">
-        <a href="/"><i class="fa-solid fa-house icone"></i></a>
+        <a href="/" aria-label="Página inicial"><i class="fa-solid fa-house icone"></i>
         <a href="/"><p class="descricao">Home</p></a>
         </div>
 
         <div class="secoes">
-        <a href="/mapa"><i class="fa-solid fa-location-dot icone" title="Mapa"></i></a>
+        <a href="/mapa" aria-label="Mapa"><i class="fa-solid fa-location-dot icone"></i></a>
         <a href="/mapa"><p class="descricao">Mapa</p></a>
         </div>
 
         <div class="secoes">
-        <a href="/duvidas"><i class="fa-solid fa-headset icone" title="Dúvidas"></i></a>
+        <a href="/duvidas" aria-label="Fale conosco"><i class="fa-solid fa-headset icone"></i></a>
         <a href="/duvidas"><p class="descricao">Fale conosco</p></a>
         </div>
         
         <div class="secoes">
-        <a href="/configuracoes"><i class="fa-solid fa-gear icone" title="Configurações"></i></a>
+        <a href="/configuracoes" aria-label="Configurações"><i class="fa-solid fa-gear icone"></i></a>
         <a href="/configuracoes"><p class="descricao">Configurações</p></a>
         </div>
 
@@ -54,12 +53,23 @@
 
     </header>
 
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% if mensagens %}
+                <ul class="flash-mensagens">
+                    {% for categoria, texto in mensagens %}
+                        <li class="flash {{ categoria }}">{{ texto }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+
     {% block main %}
     
     {% endblock %}
     
     <footer class="rodape">
-        <p>&copy; 2026 - Todos os direitos reservados.</p>
+        <p>&copy; 2026 Coleta JP - Todos os direitos reservados.</p>
     </footer>
 </body>
 </html>
