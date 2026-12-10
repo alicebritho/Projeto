@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+*{
+    box-sizing: border-box;
+    font-family: 'Inter';
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    margin: 0;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    background-color: #f4f5f7;
+}
+
+main{
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #000;
+    border-radius: 15px;
+    padding: 1.5rem;
+    gap: 1rem;
+    width: 90%;
+    box-shadow: 0 10px 25px #4443434d
+}
+
+.titulo{
+    font-size: 1.5rem;
+}
+
+.tipo-autenticacao{
+    display: flex;
+    flex-direction: row;
+    gap: .5rem;
+}
+
+.btn-autenticar{
+    background-color: #1f612b;
+    text-decoration: none;
+    color: #fff;
+    width: 110px;
+    font-size: .9rem;
+    border-radius: 20px;
+    padding: .5rem;
+    text-align: center;
+}
+
+.btn-autenticar:hover{
+    background-color: #164b1f;
+}
+
+@media (min-width: 700px){
+    main{
+        width: 50%;
+    }
+
+    .titulo{
+        font-size: 1.6rem;
+}
+
+    .btn-autenticar{
+        font-size: 1rem;
+        padding: .6rem;
+    }
+}
+
+@media (min-width: 1024px){
+    main{
+        width: 40%;
+        padding: 2rem;
+    }
+
+    .titulo{
+        font-size: 1.9rem;
+}
+
+    .btn-autenticar{
+        width: 140px;
+        font-size: 1.2rem;
+        padding: .5rem;
+        border-radius: 23px;
+    }
+}
