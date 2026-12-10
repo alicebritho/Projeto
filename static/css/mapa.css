@@ -72,6 +72,50 @@
     background-color: #2F7A3D;
 }
 
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+.tabela-pontos {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    text-align: left;
+}
+
+.tabela-pontos th,
+.tabela-pontos td {
+    padding: 12px 15px;
+    border: 1px solid #dddddd;
+}
+
+.tabela-pontos thead {
+    background-color: #3D994E;
+    color: #ffffff;
+}
+
+.tabela-pontos tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.btn-editar-ponto {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #1976d2;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.sem-pontos {
+    text-align: center;
+    padding: 20px;
+    font-weight: 500;
+}
+
 @media (min-width: 700px){
 
     .main-mapa{
