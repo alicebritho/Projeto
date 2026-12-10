@@ -29,6 +29,12 @@ def duvidas():
 def configuracoes():
     return render_template("configuracoes.html")
 
+#direciona o usuario para a página desejada
+
+@app.route("/autenticacao")
+def autenticacao():
+    return render_template("autenticacao.html") 
+
 #cadastro de usuário
 
 @app.route("/cadastro-usuario", methods=["GET", "POST"])
