@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/autenticacao.css">
+    <title>Autenticação</title>
+</head>
+<body>
+    <main>
+            <h1 class="titulo">Deseja se cadastrar ou fazer login?</h1>
+            <div class="tipo-autenticacao">
+                <a href="{{ url_for('cadastro_usuario') }}" class="btn-autenticar">Cadastrar</a>
+                <a href="{{ url_for('auth_bp.login') }}" class="btn-autenticar">Fazer login</a>
+        </div>
+    </main>
+</body>
+</html>

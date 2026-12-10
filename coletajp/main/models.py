@@ -1,5 +1,6 @@
 #estrutura de banco de dados
 
+from flask import session
 import csv
 from pathlib import Path
 from werkzeug.security import generate_password_hash
@@ -42,7 +43,7 @@ def salvar_ponto(ativo, nome, endereco, residuo, detalhe, cep, contato, usuario_
 
 def ler_pontos():
     caminho = PASTA_DADOS / 'pontos.csv'
-    if not caminho.exists:
+    if not caminho.exists():
         return[]
     with open(caminho, 'r', newline='', encoding='utf-8') as arquivo:
         pontos = list(csv.DictReader(arquivo))
@@ -112,3 +113,10 @@ def carregar_usuarios()->list:
         with open(caminho, 'r', newline='', encoding='utf-8') as arquivo_users:
             usuarios_existentes = list(csv.DictReader(arquivo_users))
         return usuarios_existentes  
+
+#desconecta o usuário
+
+def desconectar_usuario() -> bool:
+    desconectou = session.pop('usuario_id', None) is not None
+    session.pop('usuario_nome', None)
+    return desconectou #retorna True se o usuário foi desconectado ou False se nem estava conectado antes
