@@ -19,11 +19,11 @@
 
       <form class="form-login" action="{{ url_for('auth_bp.login')}}" method="POST">
           <label for="email">E-mail cadastrado</label>
-          <input class="campo-login" type="email" id="email" name="email" value="{{ email or '' }}" required>
-          <label for="senha">senha</label>
-          <input class="campo-login" type="password" id="senha" name="senha" required>
+          <input class="campo-login" type="email" id="email" name="email" value="{{ email or '' }}" placeholder="seuemail@gmail.com" required>
+          <label for="senha">Senha</label>
+          <input class="campo-login" type="password" id="senha" name="senha" placeholder="Digite sua senha..." required>
 
-          <button class="btn-login" type="submit">entrar</button>
+          <button class="btn-login" type="submit">Entrar</button>
 
       </form>
     </main>

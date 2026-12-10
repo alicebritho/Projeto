@@ -2,7 +2,7 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Inter';
 }
 
 main {
@@ -87,7 +87,8 @@ textarea.dados::placeholder {
 
 input.dados:focus,
 textarea.dados:focus {
-    border-color: #1f5c28;
+    outline: none;
+    border-color: #3D994E;
 }
 button.btn-enviar {
     align-self: center;

@@ -29,6 +29,11 @@
     border: 1px solid #000;
 }
 
+.dados-cadastro:focus{
+    outline: none;
+    border-color: #3D994E;
+}
+
 .form-cadastro{
     display: flex;
     flex-direction: column;
@@ -45,7 +50,6 @@
     width: 100%;
     justify-content: center;
 }
-
 .enviar-cadastro{
     background-color: #1f612b;
     color: #fff;
@@ -64,6 +68,6 @@
 
 @media(min-width: 1024px){
     .cadastro-usuario{
-        width: 40%;
+        width: 33%;
     }
 }
