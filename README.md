@@ -1,6 +1,6 @@
 #ColetaJP
 
-![Homepage]
+![Homepage]<img width="1365" height="632" alt="Captura de tela 2026-12-09 231838" src="https://github.com/user-attachments/assets/9db338d5-944c-4b52-98ef-f22a932cb6ef"/>
 
 ## Descrição do projeto
 
@@ -19,11 +19,11 @@ O ColetaJP é uma plataforma web desenvolvida para facilitar a localização, o 
 
 ## Casos de uso
 
-![Diagrama de Casos de Uso]
+![Diagrama de Casos de Uso]<img width="1546" height="542" alt="casos_de_uso drawio" src="https://github.com/user-attachments/assets/274052d4-d388-49d1-a328-32564baf3960" />
 
 ## Arquitetura do projeto
 
-![Arquitetura em MVC]
+![Arquitetura em MVC]<img width="732" height="286" alt="arquitetura drawio" src="https://github.com/user-attachments/assets/3d3add52-7410-46e2-bfb7-af4b6dab5473" />
 
 ## Tecnologias utilizadas
 
