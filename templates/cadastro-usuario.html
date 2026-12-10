@@ -11,16 +11,6 @@
 
     <h1>Criar conta</h1>
 
-{% with mensagens = get_flashed_messages(with_categories=true) %}
-    {% if mensagens %}
-    <ul class="mensagens">
-        {% for categoria, mensagem in mensagens %}
-        <li class="mensagem {{ categoria }}">{{ mensagem }}</li>
-        {% endfor %}
-    </ul>    
-    {% endif %}
-{% endwith %}    
-
     <form class="form-cadastro" action="{{url_for('cadastro_usuario')}}" method="POST">
 
         <div class="campo-cadastro">       

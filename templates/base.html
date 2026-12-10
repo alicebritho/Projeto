@@ -53,6 +53,17 @@
 
     </header>
 
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% if mensagens %}
+                <ul class="flash-mensagens">
+                    {% for categoria, texto in mensagens %}
+                        <li class="flash {{ categoria }}">{{ texto }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+
     {% block main %}
     
     {% endblock %}

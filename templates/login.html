@@ -6,14 +6,6 @@
 
 {% block main %}
 
-{% with mensagens = get_flashed_messages(with_categories=true) %}
-  {% if mensagens %}
-    {% for categoria, texto in mensagens %}
-      <p class="{{ categoria }}">{{ texto }}</p>
-    {% endfor %}
-  {% endif %}
-{% endwith %}
-
     <main class="main-login">
       <h1>Entre na sua conta</h1>
 
