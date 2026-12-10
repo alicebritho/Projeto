@@ -83,6 +83,11 @@ input{
     padding: .4rem;
 }
 
+.campo-duvidas:focus{
+    outline: none;
+    border-color: #3D994E;
+}
+
 .campo-forms{
     display: flex;
     flex-direction: column;
