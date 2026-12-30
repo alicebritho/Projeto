@@ -23,7 +23,7 @@ O ColetaJP é uma plataforma web desenvolvida para facilitar a localização, o 
 
 ## Arquitetura do projeto
 
-<img width="732" height="286" alt="arquitetura drawio" src="https://github.com/user-attachments/assets/3d3add52-7410-46e2-bfb7-af4b6dab5473" />
+<img width="732" height="285" alt="arquitetura drawio(1)" src="https://github.com/user-attachments/assets/4f9e0d7c-1cf4-40c5-95c7-233898939882" />
 
 ## Tecnologias utilizadas
 
@@ -39,7 +39,7 @@ O ColetaJP é uma plataforma web desenvolvida para facilitar a localização, o 
 1. Clone o repositório
 
 ```bash
-git clone [https://github.com/alicebritho/Projeto.git](https://github.com/alicebritho/Projeto.git)
+git clone https://github.com/alicebritho/Projeto.git
 ```
 
 2. Entre na pasta
